@@ -2,20 +2,21 @@
 
 #include "tplink-core.h"
 #include <string>
+#include <optional>
 #include <stdexcept>
 #include <nlohmann/json.hpp>
 
 struct BulbAttributes
 {
-	bool powerState;
-	int brightness;
+	std::optional<bool> powerState;
+	std::optional<int> brightness;
 };
 
 struct ColorBulbAttributes : BulbAttributes
 {
-	int colorTemperature;
-	int hue;
-	int saturation;
+	std::optional<int> colorTemperature;
+	std::optional<int> hue;
+	std::optional<int> saturation;
 };
 
 class GenericDevice
