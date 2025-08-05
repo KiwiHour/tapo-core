@@ -153,3 +153,23 @@ ColorBulbAttributes ColorLightBulb::getAttributes()
 
 	return attributes;
 }
+
+// Batch set
+int ColorLightBulb::setAttributes(ColorBulbAttributes attributes)
+{
+	nlohmann::json params;
+
+	// Lord, forgive me
+	if (attributes.powerState)
+		params["device_on"] = attributes.powerState.value();
+	if (attributes.brightness)
+		params["brightness"] = attributes.brightness.value();
+	if (attributes.colorTemperature)
+		params["color_temp"] = attributes.colorTemperature.value();
+	if (attributes.hue)
+		params["hue"] = attributes.hue.value();
+	if (attributes.saturation)
+		params["saturation"] = attributes.saturation.value();
+
+	return setDeviceInfo(params);
+}

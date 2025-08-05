@@ -1,6 +1,6 @@
 #pragma once
 
-#include "tplink-core.h"
+#include "../tplink/tplink-core.h"
 #include <string>
 #include <optional>
 #include <stdexcept>
@@ -87,6 +87,7 @@ public:
 	int getSaturation();
 
 	ColorBulbAttributes getAttributes();
+	int setAttributes(ColorBulbAttributes attributes);
 };
 
 // Give names to each for clarity
